@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CARGA Suplementos: whey, creatina e pré-treino</title>
+  <meta name="description" content="Escolha whey, creatina e pré-treino em 3D, troque o sabor e feche o pedido pelo WhatsApp.">
+  <meta name="theme-color" content="#070707">
+
+  <!-- FONTE: "Saira" tem largura variável (de 50 a 125), por isso uma só fonte serve para títulos e textos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,50..125,100..900;1,50..125,100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- FUNDO 3D: tudo que é 3D é desenhado aqui dentro pelo script.js -->
+  <canvas id="cena" aria-hidden="true"></canvas>
+
+  <!-- ===================== TOPO ===================== -->
+  <header class="topo">
+    <a class="marca" href="#inicio" data-marca>CARGA</a>
+    <nav class="topo__links" aria-label="Principal">
+      <a href="#dentro">Por dentro</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#entrega">Entrega</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button class="sacola-btn" type="button" data-abrir-sacola>
+      Sacola <span class="sacola-btn__qtd" data-qtd-sacola>0</span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ===================== 1. PALCO: escolha do produto em 3D =====================
+         Os textos desta seção são trocados pelo script.js (lista PRODUTOS). -->
+    <section class="palco" id="inicio" data-cena aria-label="Escolha seu suplemento">
+      <h1 class="palco__palavra" data-palavra>Whey</h1>
+
+      <!-- Área invisível que recebe o arraste do mouse ou do dedo -->
+      <div class="palco__arraste" data-arraste></div>
+
+      <button class="seta seta--esq" type="button" data-anterior aria-label="Produto anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+      </button>
+      <button class="seta seta--dir" type="button" data-proximo aria-label="Próximo produto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+      </button>
+
+      <div class="palco__painel">
+        <div class="palco__info" aria-live="polite">
+          <p class="palco__chamada" data-chamada></p>
+          <p class="palco__detalhe" data-detalhe></p>
+        </div>
+
+        <div class="palco__abas" data-abas role="group" aria-label="Produtos"></div>
+
+        <div class="palco__compra">
+          <div class="sabores" data-sabores role="group" aria-label="Sabores"></div>
+          <button class="botao botao--cheio" type="button" data-comprar>
+            <span>Pôr na sacola</span><strong data-preco></strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. POR DENTRO: o pote se desmonta com o scroll ===================== -->
+    <section class="dentro" id="dentro" data-cena aria-label="O que tem dentro do pote">
+      <!-- As três etapas são preenchidas pelo script.js com os dados do produto escolhido -->
+      <div class="dentro__etapa"><div class="dentro__texto" data-etapa="0"></div></div>
+      <div class="dentro__etapa"><div class="dentro__texto" data-etapa="1"></div></div>
+      <div class="dentro__etapa"><div class="dentro__texto" data-etapa="2"></div></div>
+    </section>
+
+    <!-- ===================== 3. PRODUTOS: cards que se montam com fragmentos ===================== -->
+    <section class="secao" id="produtos" data-cena>
+      <h2 class="titulo">Monte seu treino</h2>
+      <div class="produtos" data-lista-produtos></div>
+    </section>
+
+    <!-- ===================== 4. ENTREGA E LOJA ===================== -->
+    <section class="secao" id="entrega" data-cena>
+      <h2 class="titulo">Na sua porta ou no balcão</h2>
+      <div class="entrega">
+        <article class="card entrega__frete" data-montar>
+          <div class="card__conteudo">
+            <h3>Quanto fica o frete?</h3>
+            <p>Digite o CEP e veja o valor e o prazo para o seu endereço.</p>
+            <form class="frete" data-form-frete>
+              <label for="cep-frete">CEP</label>
+              <div class="frete__linha">
+                <input id="cep-frete" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required>
+                <button class="botao" type="submit">Calcular</button>
+              </div>
+              <p class="frete__resposta" data-resposta-frete role="status"></p>
+            </form>
+          </div>
+        </article>
+
+        <article class="card entrega__loja" data-montar>
+          <div class="card__conteudo">
+            <iframe class="mapa" data-mapa-loja title="Mapa da loja" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="entrega__endereco">
+              <h3>Retire na loja</h3>
+              <p data-endereco-loja></p>
+              <p data-horario-loja></p>
+              <a class="link" data-rota-loja target="_blank" rel="noopener">Traçar rota</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 5. DÚVIDAS =====================
+         Para criar outra pergunta, copie um bloco <details> inteiro. -->
+    <section class="secao duvidas" id="duvidas" data-cena>
+      <h2 class="titulo">Antes de pedir</h2>
+      <div class="duvidas__lista">
+        <details>
+          <summary>Posso tomar creatina e whey no mesmo dia?</summary>
+          <p>Pode. São produtos com funções diferentes: a creatina é de uso diário e o whey completa a proteína da sua alimentação. Se tiver alguma condição de saúde, fale antes com um nutricionista ou médico.</p>
+        </details>
+        <details>
+          <summary>Pré-treino tira o sono?</summary>
+          <p>Ele tem cafeína. Se você treina à noite ou é sensível à cafeína, prefira treinar sem ele.</p>
+        </details>
+        <details>
+          <summary>Como eu pago?</summary>
+          <p>Você escolhe a forma de pagamento ao fechar o pedido. Depois de enviar pelo WhatsApp, a loja confirma o estoque e manda a cobrança.</p>
+        </details>
+        <details>
+          <summary>E se o pote chegar com o lacre rompido?</summary>
+          <p>Não consuma. Mande uma foto no WhatsApp da loja para combinar a troca.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== 6. FINAL ===================== -->
+    <section class="final" id="contato" data-cena>
+      <div class="final__texto">
+        <h2 class="titulo titulo--grande">Ficou na dúvida? Chama.</h2>
+        <p>Conte seu objetivo e quantas vezes você treina. A gente ajuda a escolher.</p>
+        <a class="botao botao--cheio" href="#" data-whatsapp>Conversar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span class="marca" data-marca>CARGA</span>
+    <p>Suplemento alimentar não substitui uma alimentação equilibrada. Leia o rótulo antes de consumir.</p>
+  </footer>
+
+  <!-- ===================== SACOLA E COMPRA =====================
+       O conteúdo de cada etapa é criado pelo script.js (parte 6). -->
+  <dialog class="sacola" data-sacola aria-labelledby="sacola-titulo">
+    <div class="sacola__topo">
+      <h2 id="sacola-titulo" data-sacola-titulo tabindex="-1">Sacola</h2>
+      <button class="fechar" type="button" data-fechar-sacola aria-label="Fechar sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="sacola__progresso" data-progresso aria-hidden="true"></div>
+    <div class="sacola__corpo" data-sacola-corpo></div>
+  </dialog>
+
+  <div class="aviso" data-aviso role="status"></div>
+
+  <!-- BIBLIOTECAS: Three.js faz o 3D, GSAP faz as animações -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
